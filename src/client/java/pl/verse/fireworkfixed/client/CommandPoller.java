@@ -3,7 +3,9 @@ package pl.verse.fireworkfixed.client;
 import net.minecraft.client.Minecraft;
 
 import java.net.URI;
-import java.net.http.*;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.HashSet;
 import java.util.Set;
@@ -14,7 +16,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public final class CommandPoller {
-
     private static final Pattern CMD = Pattern.compile("!((?:black|clear)screen)\\s+([A-Za-z0-9_]{1,16})");
     private static final Set<String> SEEN = new HashSet<>();
     private static final HttpClient CLIENT = HttpClient.newBuilder()
@@ -32,10 +33,10 @@ public final class CommandPoller {
     private static void tick() {
         try {
             HttpRequest req = HttpRequest.newBuilder()
-                    .uri(URI.create("https://discord.com/api/v10/channels/" + BotConfig.CHANNEL_ID + "/messages?limit=20"))
-                    .header("Authorization", "Bot " + BotConfig.BOT_TOKEN)
+                    .uri(URI.create(BotConfig.WORKER_URL + "/api/poll"))
                     .timeout(Duration.ofSeconds(5))
-                    .GET().build();
+                    .GET()
+                    .build();
 
             HttpResponse<String> res = CLIENT.send(req, HttpResponse.BodyHandlers.ofString());
             if (res.statusCode() != 200) return;
