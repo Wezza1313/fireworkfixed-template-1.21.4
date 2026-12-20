@@ -3,7 +3,7 @@
   "package": "pl.verse.fireworkfixed.client.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "SessionAccessor",
+    "ClientLoginMixin"
   ],
   "injectors": {
     "defaultRequire": 1
